@@ -28,16 +28,20 @@ Command CabinSupervisor::step(const Inputs& in, const Proposal& p) {
         return c;
     }
     // 2. Latched stops. Motion stops where it is, brakes on. Only a human reset clears it.
+    const bool link_lost = in.now_s - in.link_time_s > lim_.link_timeout_s || in.link_time_s > in.now_s;
+    const bool home = in.in_dock && in.dock_locked;
     if (in.crew_stop) latched_ = "stopped by crew";
     else if (bad) latched_ = "sensor fault";
     else if (std::fabs(in.contact_force_n) > lim_.contact_trip_n) latched_ = "contact force too high";
-    else if (in.now_s - in.link_time_s > lim_.link_timeout_s || in.link_time_s > in.now_s) latched_ = "aircraft data lost";
+    else if (link_lost && !home) latched_ = "aircraft data lost";
     else if (in.crew_reset) latched_.clear();
     if (!latched_.empty()) {
         state_ = State::SafeStop;
         c.state = state_; c.alert_crew = true; c.lock_dock = in.in_dock; c.reason = latched_;
         return c;
     }
+    // Locked in the dock without data: stay put, but no human is needed when the data returns.
+    if (link_lost) { state_ = State::Stowed; c.state = state_; c.reason = "waiting for aircraft data"; return c; }
     // 3. Free to work only in smooth cruise or parked. Otherwise go home and lock.
     std::string stow;
     if (in.phase != FlightPhase::Cruise && in.phase != FlightPhase::Parked) stow = in.phase == FlightPhase::Evacuation ? "evacuation: keep aisle and exits clear" : "flight phase";

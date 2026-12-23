@@ -1,3 +1,5 @@
 grababot
 test_cabin
 *.o
+/shift
+sim/trace.csv
