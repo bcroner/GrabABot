@@ -4,7 +4,7 @@
 
 > **The demand, service times and power use are assumptions.** No robot has been measured. Use this to compare options, not to promise service times.
 
-## Answer: two robots, one dock at each end, about 1 kWh each
+## Answer: two robots, one dock at each end, 1 kWh batteries, 2 kW chargers
 
 ![Late jobs](shift_late.png)
 
@@ -21,6 +21,8 @@
 - **Docks at both ends matter as much as the second robot.** With both forward, the two mostly get in each other's way.
 - **The tray barely matters with two robots,** but it cuts late meals from 27% to 16% with one.
 
+(These runs used 2 kWh batteries. With two working robots, 1 kWh gives the same result.)
+
 ## Bad day
 
 Every bad-day flight has a crew stop at 8 h, severe turbulence at 16 h and an overheated battery on robot 1 after 20 h.
@@ -30,21 +32,29 @@ Every bad-day flight has a crew stop at 8 h, severe turbulence at 16 h and an ov
 | | 1 robot | 2 robots, docks at both ends |
 |---|---|---|
 | Meals and drinks never delivered | **153** | 0 (about 1 flight in 70 misses one) |
-| Meals late | n/a after failure | 22% |
+| Meals late, 2 kWh battery and 1 kW charger | n/a after failure | 22% |
+| Meals late, 1 kWh battery and 2 kW charger | not run | **15%** |
 
 **One robot is not enough,** because nothing backs it up. The dead robot blocks the aisle until people move it; the simulation assumes 10 minutes. It needs a brake release and wheels that two people can roll.
 
-## Battery
+## Battery and charger
 
-| Capacity, 2 robots | Lowest charge in 200 flights |
-|---|---|
-| 250 Wh | 6% |
-| 500 Wh | 21% |
-| 750 Wh | 26% |
-| **1,000 Wh** | **29%** |
-| 1,500 Wh | 31% |
+With both robots working, even 500 Wh is enough. **The hard case is one robot covering for a dead one.** It runs down, then spends the rest of the flight waiting to charge. The lower chart above shows it stuck near 35% for hours.
 
-500 Wh works, and 1 kWh leaves room for aging and for one robot doing all the work. More adds fire risk and weight for almost nothing. This assumes 1 kW charging in the dock. Each robot uses about 7.4 kWh in the whole flight.
+Bad days, two robots, docks at both ends:
+
+| Battery | Charger | Meals late | Lowest charge in 200 flights |
+|---|---|---|---|
+| 500 Wh | 1 kW | 48% | 19% |
+| 500 Wh | 2 kW | 21% | 19% |
+| 1,000 Wh | 1 kW | 38% | 27% |
+| **1,000 Wh** | **2 kW** | **15%** | **28%** |
+| 2,000 Wh | 1 kW | 22% | 31% |
+| 2,000 Wh | 2 kW | 14% | 32% |
+
+**A faster charger helps more than a bigger battery,** and a smaller battery is a smaller fire risk. Charging 1 kWh at 2 kW takes about half an hour and makes heat, so the pack needs cooling and cells rated for it. Swappable packs are the alternative.
+
+Each robot uses about 7.4 kWh in the whole flight.
 
 ## Safety results
 

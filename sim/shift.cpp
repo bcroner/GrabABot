@@ -16,7 +16,7 @@ using namespace aircrew;
 constexpr double FT = 0.3048, HOURS = 44.4, DT = 0.5;
 constexpr double GALLEY = 4.85 * FT, LAV[2] = {8.25 * FT, 55 * FT}, REST = 12 * FT, DECK = 0.5 * FT;
 
-struct Config { std::string name; int robots = 2; double dock[2] = {8.25 * FT, 55 * FT}; int tray = 1; double kwh = 2.0; bool bad_day = false; };
+struct Config { std::string name; int robots = 2; double dock[2] = {8.25 * FT, 55 * FT}; int tray = 1; double kwh = 2.0; bool bad_day = false; double charge_kw = 1.0; };
 enum Kind { Meal, Drink, Clear, Lav, Bed, KINDS };
 static const char* KN[] = {"meal", "drink", "clear", "lavatory", "bed"};
 static const double DEADLINE_MIN[] = {20, 10, 45, 60, 60};
@@ -116,7 +116,7 @@ static Result fly(const Config& cf, unsigned seed, std::ostream* trace = nullptr
             }
             if (b.in_dock && b.stow_start >= 0) { R.max_stow = std::max(R.max_stow, t - b.stow_start); b.stow_start = -1; }
             if (b.c.state == State::Working) b.stow_start = -1;
-            if (b.in_dock && !b.dead) b.soc = std::min(1.0, b.soc + 1.0 * .9 * DT / 3600 / cf.kwh);
+            if (b.in_dock && !b.dead) b.soc = std::min(1.0, b.soc + cf.charge_kw * .9 * DT / 3600 / cf.kwh);
             b.soc -= kw * DT / 3600 / cf.kwh; R.kwh += kw * DT / 3600; b.min_soc = std::min(b.min_soc, b.soc); if (!b.in_dock && !b.dead) b.busy_s += DT;
             if (trace && steps % 20 == 0) *trace << t / 3600 << ',' << i << ',' << b.x / FT << ',' << name(b.c.state) << ',' << b.soc << ',' << b.in_dock << '\n';
         }
@@ -137,6 +137,8 @@ int main(int argc, char** argv) {
         {"2 robots, tray of 3, both docks forward", 2, {8.25 * FT, F2}, 3}, {"2 robots, tray of 4, docks at both ends", 2, {8.25 * FT, 55 * FT}, 4}};
     size_t base = cs.size(); for (size_t i = 0; i < base; ++i) { Config c = cs[i]; c.bad_day = true; c.name += " | bad day"; cs.push_back(c); }
     for (double k : {.25, .5, .75, 1., 1.5}) { Config c = cs[3]; c.kwh = k; c.name += " | " + std::to_string(int(k * 1000)) + " Wh"; cs.push_back(c); Config s = cs[1]; s.kwh = k; s.name += " | " + std::to_string(int(k * 1000)) + " Wh"; cs.push_back(s); }
+    for (double k : {.5, 1., 2.}) for (double c : {1., 2.}) { Config b = cs[base + 3]; b.kwh = k; b.charge_kw = c; b.name += " | " + std::to_string(int(k * 1000)) + " Wh, " + std::to_string(int(c)) + " kW"; cs.push_back(b); }
+    { Config b = cs[3]; b.charge_kw = 2; b.name += " | 2000 Wh, 2 kW"; cs.push_back(b); }
     if (argc > 1 && !std::strcmp(argv[1], "--trace")) { std::cout << "hour,robot,station_ft,state,charge,in_dock\n"; fly(cs[base + 3], 3, &std::cout); return 0; }
     int N = argc > 1 ? std::atoi(argv[1]) : 200; bool ok = true; std::cout << "[\n";
     for (size_t ci = 0; ci < cs.size(); ++ci) {
