@@ -1,0 +1,28 @@
+part,length_in,width_in,thickness_in,quantity
+Galley right front,40,35.25,0.75,1
+Galley right back,40,35.25,0.75,1
+Galley right fwd end,35.25,22.5,0.75,1
+Galley right aft end,35.25,22.5,0.75,1
+Galley right top,40,24,0.75,1
+Galley left front,40,35.25,0.75,1
+Galley left back,40,35.25,0.75,1
+Galley left fwd end,35.25,22.5,0.75,1
+Galley left aft end,35.25,22.5,0.75,1
+Galley left top,40,24,0.75,1
+Dock back,42,42,0.75,1
+Lavatory wall,42,42,0.75,1
+Opposite suite wall,78,42,0.75,1
+Suite fwd wall,42,37.65,0.75,1
+Suite aft wall,42,37.65,0.75,1
+Suite outer wall,78,42,0.75,1
+Suite table front,28,24,0.75,1
+Suite table side,28,14.8,0.75,1
+Suite table top,24,16,0.75,1
+Suite aft privacy panel,42,23.25,0.75,1
+Seat top,72,22,0.75,1
+Seat front,72,17.25,0.75,1
+Seat rib 1,21.25,17.25,0.75,1
+Seat rib 2,21.25,17.25,0.75,1
+Seat rib 3,21.25,17.25,0.75,1
+Tilt board,48,48,0.75,1
+"Gusset 12 x 12 square, cut corner to corner",12,12,0.75,3
