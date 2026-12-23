@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <vector>
 #include <memory>
@@ -33,44 +35,3 @@ public:
         return currentPosition;
     }
 };
-
-// Core Robot Controller Logic
-class GrababotController {
-private:
-    std::vector<std::shared_ptr<IActuator>> actuators;
-    std::vector<std::shared_ptr<ISensor>> sensors;
-
-public:
-    void addActuator(std::shared_ptr<IActuator> actuator) {
-        actuators.push_back(actuator);
-    }
-
-    void addSensor(std::shared_ptr<ISensor> sensor) {
-        sensors.push_back(sensor);
-    }
-
-    void executeCycle(float targetState) {
-        // Poll all off-the-shelf sensors
-        for (const auto& sensor : sensors) {
-            sensor->poll();
-        }
-
-        // Drive actuators based on control logic
-        for (auto& actuator : actuators) {
-            actuator->setPosition(targetState);
-        }
-    }
-};
-
-int main() {
-    GrababotController robot;
-    
-    // Register standard off-the-shelf components (mocked for now)
-    robot.addActuator(std::make_shared<MockServo>());
-
-    // Run a test control cycle
-    std::cout << "Executing dry-run control cycle...\n";
-    robot.executeCycle(45.0f);
-
-    return 0;
-}
