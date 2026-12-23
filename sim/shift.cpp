@@ -16,7 +16,7 @@ using namespace aircrew;
 constexpr double FT = 0.3048, HOURS = 44.4, DT = 0.5;
 constexpr double GALLEY = 4.85 * FT, LAV[2] = {8.25 * FT, 55 * FT}, REST = 12 * FT, DECK = 0.5 * FT;
 
-struct Config { std::string name; int robots = 2; double dock[2] = {8.25 * FT, 55 * FT}; int tray = 1; double kwh = 2.0; bool bad_day = false; double charge_kw = 1.0; };
+struct Config { std::string name; int robots = 2; double dock[2] = {8.25 * FT, 55 * FT}; int tray = 1; double kwh = 2.0; bool bad_day = false; double charge_kw = 1.0; double vmax = 9, docked = .08, waiting = .15, working = .35, moving = .5; };
 enum Kind { Meal, Drink, Clear, Lav, Bed, KINDS };
 static const char* KN[] = {"meal", "drink", "clear", "lavatory", "bed"};
 static const double DEADLINE_MIN[] = {20, 10, 45, 60, 60};
@@ -91,7 +91,7 @@ static Result fly(const Config& cf, unsigned seed, std::ostream* trace = nullptr
             State before = b.c.state; b.c = b.sup.step(in, {1.5, 60, carrying});
             if (b.c.state == State::SafeStop && before != State::SafeStop && !(std::fabs(g - 1) > .5)) b.stop_until = t + 180;                                                   // a person walks over after 3 min
             // ---- plant
-            double kw = b.in_dock ? .08 : .15;
+            double kw = b.in_dock ? cf.docked : cf.waiting;
             auto giveback = [&] { for (size_t m = 0; m < b.jobs.size(); ++m) { bool done = false; for (size_t k = 0; k < b.leg && k < b.legs.size(); ++k) done |= b.legs[k].done == int(m); if (!done) q.push_back(b.jobs[m]); } b.jobs.clear(); b.legs.clear(); };
             if (b.c.state == State::Isolated) {
                 if (!b.dead) { b.dead = true; b.blocks = !b.in_dock; giveback(); b.lo = b.hi = b.x; }
@@ -102,9 +102,9 @@ static Result fly(const Config& cf, unsigned seed, std::ostream* trace = nullptr
                 if (b.c.state == State::Working && !b.legs.empty()) target = b.legs[b.leg].x;
                 else if (b.c.state == State::Stowing && !b.legs.empty()) giveback();
                 if (b.c.state == State::Stowing && b.stow_start < 0) { b.stow_start = t; ++R.stowed_calls; }
-                double d = target - b.x, s = b.c.max_speed_m_s * DT; if (!b.in_dock || !b.legs.empty()) { double nx = std::fabs(d) <= s ? target : b.x + std::copysign(s, d); if (nx != b.x) { kw = .5; b.in_dock = false; } b.x = nx; }
+                double d = target - b.x, s = std::min(b.c.max_speed_m_s, cf.vmax) * DT; if (!b.in_dock || !b.legs.empty()) { double nx = std::fabs(d) <= s ? target : b.x + std::copysign(s, d); if (nx != b.x) { kw = cf.moving; b.in_dock = false; } b.x = nx; }
                 if (b.c.state == State::Working && !b.legs.empty() && b.x == target) {
-                    working = true; b.in_dock = false; kw = .35; b.work_left -= DT;
+                    working = true; b.in_dock = false; kw = cf.working; b.work_left -= DT;
                     if (b.work_left <= 0) {
                         int dn = b.legs[b.leg].done;
                         if (dn >= 0) { Job j = b.jobs[dn]; R.wait[j.k].push_back((t - j.t) / 60); if (j.k == Meal) { Job c{Clear, j.x, t + 2400}; plan.insert(std::upper_bound(plan.begin() + next, plan.end(), c, [](auto& a, auto& z) { return a.t < z.t; }), c); } }
@@ -139,6 +139,11 @@ int main(int argc, char** argv) {
     for (double k : {.25, .5, .75, 1., 1.5}) { Config c = cs[3]; c.kwh = k; c.name += " | " + std::to_string(int(k * 1000)) + " Wh"; cs.push_back(c); Config s = cs[1]; s.kwh = k; s.name += " | " + std::to_string(int(k * 1000)) + " Wh"; cs.push_back(s); }
     for (double k : {.5, 1., 2.}) for (double c : {1., 2.}) { Config b = cs[base + 3]; b.kwh = k; b.charge_kw = c; b.name += " | " + std::to_string(int(k * 1000)) + " Wh, " + std::to_string(int(c)) + " kW"; cs.push_back(b); }
     { Config b = cs[3]; b.charge_kw = 2; b.name += " | 2000 Wh, 2 kW"; cs.push_back(b); }
+    // Stretch 3: 0.3 m/s, 12 V 18 Ah lead-acid, 7 A charger, 43 W idle to 108 W busy (from 5 h and 2 h runtimes)
+    for (bool bad : {false, true}) for (int pack = 0; pack < 3; ++pack) {
+        Config b = cs[bad ? base + 3 : 3]; b.vmax = .3; b.docked = b.waiting = .043; b.working = b.moving = .108; b.kwh = pack == 2 ? 1. : .216; b.charge_kw = pack == 2 ? .5 : pack ? 2 : .084;
+        if (pack == 1) { b.kwh = .5; b.charge_kw = .25; } b.name = std::string("Stretch 3 x2, ") + (pack == 0 ? "stock battery" : pack == 1 ? "500 Wh, 250 W" : "1000 Wh, 500 W") + (bad ? " | bad day" : ""); cs.push_back(b); }
+    if (argc > 1 && !std::strcmp(argv[1], "--stretch")) { cs.erase(cs.begin(), cs.end() - 6); --argc; ++argv; }
     if (argc > 1 && !std::strcmp(argv[1], "--trace")) { std::cout << "hour,robot,station_ft,state,charge,in_dock\n"; fly(cs[base + 3], 3, &std::cout); return 0; }
     int N = argc > 1 ? std::atoi(argv[1]) : 200; bool ok = true; std::cout << "[\n";
     for (size_t ci = 0; ci < cs.size(); ++ci) {

@@ -3,3 +3,5 @@ test_cabin
 *.o
 /shift
 sim/trace.csv
+libcabin.*
+__pycache__/
