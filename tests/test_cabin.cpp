@@ -22,6 +22,9 @@ int main() {
     // stops latch until a human resets, and a reset cannot override an active stop
     { CabinSupervisor s; auto i = cruise(); i.crew_stop = true; CHECK(s.step(i, fast).state == State::SafeStop); i.crew_reset = true; CHECK(s.step(i, fast).state == State::SafeStop); i.crew_stop = i.crew_reset = false; CHECK(s.step(i, fast).state == State::SafeStop); i.crew_reset = true; CHECK(s.step(i, fast).state == State::Working); }
     { CabinSupervisor s; auto i = cruise(); i.link_time_s -= 2; auto c = s.step(i, fast); CHECK(c.state == State::SafeStop && c.alert_crew); }
+    // data lost while locked in the dock: no motion, and no human reset needed afterwards
+    { CabinSupervisor s; auto i = cruise(); i.in_dock = i.dock_locked = true; i.link_time_s -= 2; auto c = s.step(i, fast); CHECK(c.state == State::Stowed && !c.motors_enabled && c.lock_dock); i.link_time_s = i.now_s; CHECK(s.step(i, fast).state == State::Working); }
+    { CabinSupervisor s; auto i = cruise(); i.in_dock = true; i.dock_locked = false; i.link_time_s -= 2; CHECK(s.step(i, fast).state == State::SafeStop); }
     { CabinSupervisor s; auto i = cruise(); i.contact_force_n = 70; CHECK(s.step(i, fast).state == State::SafeStop); }
     { CabinSupervisor s; auto i = cruise(); i.vertical_g = nan; CHECK(s.step(i, fast).state == State::SafeStop); }
     // battery: warm goes home, hot isolates for good
@@ -29,7 +32,7 @@ int main() {
     // random inputs, including nonsense: the motion rules must hold in every case
     std::mt19937 r(7); std::uniform_real_distribution<double> u(0, 1); long moved = 0;
     for (int k = 0; k < 2000; ++k) { CabinSupervisor s; double t = 0;
-        for (int j = 0; j < 200; ++j) { t += .1; Inputs i; i.now_s = t; i.link_time_s = t - (u(r) < .97 ? 0 : 3); i.phase = u(r) < .8 ? FlightPhase::Cruise : FlightPhase(int(u(r) * 8)); i.seatbelt_sign = u(r) < .05; i.vertical_g = u(r) < .9 ? 1 : 3 * u(r); i.crew_stop = u(r) < .01; i.crew_reset = u(r) < .2; i.in_dock = u(r) < .2; i.battery_c = u(r) < .9995 ? 25 + 26 * u(r) : 70; i.person_distance_m = 3 * u(r); i.contact_force_n = u(r) < .99 ? 0 : 100; i.sensors_ok = u(r) < .995; if (u(r) < .002) i.battery_c = nan;
+        for (int j = 0; j < 200; ++j) { t += .1; Inputs i; i.now_s = t; i.link_time_s = t - (u(r) < .97 ? 0 : 3); i.phase = u(r) < .8 ? FlightPhase::Cruise : FlightPhase(int(u(r) * 8)); i.seatbelt_sign = u(r) < .05; i.vertical_g = u(r) < .9 ? 1 : 3 * u(r); i.crew_stop = u(r) < .01; i.crew_reset = u(r) < .2; i.in_dock = u(r) < .2; i.dock_locked = i.in_dock && u(r) < .5; i.battery_c = u(r) < .9995 ? 25 + 26 * u(r) : 70; i.person_distance_m = 3 * u(r); i.contact_force_n = u(r) < .99 ? 0 : 100; i.sensors_ok = u(r) < .995; if (u(r) < .002) i.battery_c = nan;
             Proposal p{u(r) < .02 ? nan : 10 * u(r) - 2, 1000 * u(r), u(r) < .1}; auto c = s.step(i, p);
             bool ok = c.max_speed_m_s >= 0 && c.max_speed_m_s <= .8 && c.max_force_n >= 0 && c.max_force_n <= 80;
             if (i.person_distance_m < 1) ok = ok && c.max_speed_m_s <= .25 && c.max_force_n <= 40;
