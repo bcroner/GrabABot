@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgrababot_kernel.a CMakeFiles/grababot_kernel.dir/core/grababot_kernel.cpp.o
+/usr/bin/ranlib libgrababot_kernel.a
