@@ -64,12 +64,12 @@ CMAKE_BINARY_DIR = /Users/briancroner/Documents/GitHub/GrabABot/build
 
 # The main recursive "all" target.
 all: CMakeFiles/grababot_kernel.dir/all
-all: CMakeFiles/grababot_cli.dir/all
+all: CMakeFiles/grababot_daemon.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/grababot_kernel.dir/codegen
-codegen: CMakeFiles/grababot_cli.dir/codegen
+codegen: CMakeFiles/grababot_daemon.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -78,7 +78,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/grababot_kernel.dir/clean
-clean: CMakeFiles/grababot_cli.dir/clean
+clean: CMakeFiles/grababot_daemon.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -88,12 +88,12 @@ clean: CMakeFiles/grababot_cli.dir/clean
 CMakeFiles/grababot_kernel.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4 "Built target grababot_kernel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4,5 "Built target grababot_kernel"
 .PHONY : CMakeFiles/grababot_kernel.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/grababot_kernel.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 3
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/grababot_kernel.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 0
 .PHONY : CMakeFiles/grababot_kernel.dir/rule
@@ -105,7 +105,7 @@ grababot_kernel: CMakeFiles/grababot_kernel.dir/rule
 # codegen rule for target.
 CMakeFiles/grababot_kernel.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4 "Finished codegen for target grababot_kernel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4,5 "Finished codegen for target grababot_kernel"
 .PHONY : CMakeFiles/grababot_kernel.dir/codegen
 
 # clean rule for target.
@@ -114,46 +114,46 @@ CMakeFiles/grababot_kernel.dir/clean:
 .PHONY : CMakeFiles/grababot_kernel.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/grababot_cli.dir
+# Target rules for target CMakeFiles/grababot_daemon.dir
 
 # All Build rule for target.
-CMakeFiles/grababot_cli.dir/all: CMakeFiles/grababot_kernel.dir/all
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=1,2 "Built target grababot_cli"
-.PHONY : CMakeFiles/grababot_cli.dir/all
+CMakeFiles/grababot_daemon.dir/all: CMakeFiles/grababot_kernel.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=1,2 "Built target grababot_daemon"
+.PHONY : CMakeFiles/grababot_daemon.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/grababot_cli.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 4
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/grababot_cli.dir/all
+CMakeFiles/grababot_daemon.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/grababot_daemon.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 0
-.PHONY : CMakeFiles/grababot_cli.dir/rule
+.PHONY : CMakeFiles/grababot_daemon.dir/rule
 
 # Convenience name for target.
-grababot_cli: CMakeFiles/grababot_cli.dir/rule
-.PHONY : grababot_cli
+grababot_daemon: CMakeFiles/grababot_daemon.dir/rule
+.PHONY : grababot_daemon
 
 # codegen rule for target.
-CMakeFiles/grababot_cli.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=1,2 "Finished codegen for target grababot_cli"
-.PHONY : CMakeFiles/grababot_cli.dir/codegen
+CMakeFiles/grababot_daemon.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=1,2 "Finished codegen for target grababot_daemon"
+.PHONY : CMakeFiles/grababot_daemon.dir/codegen
 
 # clean rule for target.
-CMakeFiles/grababot_cli.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/clean
-.PHONY : CMakeFiles/grababot_cli.dir/clean
+CMakeFiles/grababot_daemon.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/clean
+.PHONY : CMakeFiles/grababot_daemon.dir/clean
 
 #=============================================================================
 # Targets to build the dependencies of tests.
 
 # Build the dependencies of a test.
-test_prep/KernelSmokeTest: CMakeFiles/grababot_cli.dir/all
-.PHONY : test_prep/KernelSmokeTest
+test_prep/UdpBinaryTelemetryLoopTest: CMakeFiles/grababot_daemon.dir/all
+.PHONY : test_prep/UdpBinaryTelemetryLoopTest
 
 # Build the dependencies of all tests.
-test_prep/all: test_prep/KernelSmokeTest
+test_prep/all: test_prep/UdpBinaryTelemetryLoopTest
 .PHONY : test_prep/all
 
 #=============================================================================

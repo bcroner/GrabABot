@@ -1,29 +1,37 @@
-#include "grababot_kernel.hpp"
-#include <iomanip>
+#include "grababot_bridge.hpp"
+#include <csignal>
+#include <cstdlib>
 #include <iostream>
 
-int main() {
+namespace {
+grababot::UdpKernelBridge* g_bridge = nullptr;
+
+void handle_signal(int) {
+    if (g_bridge) {
+        g_bridge->stop();
+    }
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    uint16_t port = grababot::kDefaultCommandPort;
+    if (argc > 1) {
+        port = static_cast<uint16_t>(std::atoi(argv[1]));
+    }
+
     grababot::SafetyWatchdog watchdog(1.80, 120.0);
     grababot::KinematicsEngine ik({0.25, 0.65, 0.55, 0.20, 0.10, 0.08});
+    grababot::UdpKernelBridge bridge(watchdog, ik);
 
-    grababot::LaborTask task{1001, "precision_assembly", {0.75, 0.35, 0.60}, 18.5, 2500};
-
-    if (!watchdog.validate_target(task.target_position, task.max_force_n)) {
-        std::cerr << "[SAFETY] Target rejected by hardware envelope.\n";
+    if (!bridge.bind_port(port)) {
+        std::cerr << "[GrabABot Bridge] Failed to bind UDP port " << port << "\n";
         return 1;
     }
 
-    grababot::JointState solved{};
-    if (!ik.solve_ik(task.target_position, solved)) {
-        std::cerr << "[IK] Unreachable workspace coordinate.\n";
-        return 1;
-    }
+    g_bridge = &bridge;
+    std::signal(SIGINT, handle_signal);
+    std::signal(SIGTERM, handle_signal);
 
-    const auto verified = ik.forward_kinematics(solved);
-    std::cout << "[GrabABot Kernel] Task #" << task.task_id << " (" << task.domain << ") solved.\n"
-              << std::fixed << std::setprecision(4)
-              << "  Joints (rad): [" << solved.angles_rad[0] << ", " << solved.angles_rad[1]
-              << ", " << solved.angles_rad[2] << "]\n"
-              << "  FK Check (m): (" << verified.x << ", " << verified.y << ", " << verified.z << ")\n";
+    bridge.run_loop();
     return 0;
 }

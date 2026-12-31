@@ -11,10 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure & Build C++20 Kernel
+      - name: Configure, Build & Run Binary UDP Telemetry Integration Test
         run: |
           cmake -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build -j
           ctest --test-dir build --output-on-failure
-      - name: Verify Python Fleet Orchestrator
-        run: python3 brain/orchestrator.py

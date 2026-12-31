@@ -140,30 +140,54 @@ grababot_kernel/fast:
 .PHONY : grababot_kernel/fast
 
 #=============================================================================
-# Target rules for targets named grababot_cli
+# Target rules for targets named grababot_daemon
 
 # Build rule for target.
-grababot_cli: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 grababot_cli
-.PHONY : grababot_cli
+grababot_daemon: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 grababot_daemon
+.PHONY : grababot_daemon
 
 # fast build rule for target.
-grababot_cli/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/build
-.PHONY : grababot_cli/fast
+grababot_daemon/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/build
+.PHONY : grababot_daemon/fast
 
 #=============================================================================
 # Convenience rules to build test dependencies.
 
 # Build the dependencies of a test.
-test_prep/KernelSmokeTest: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/KernelSmokeTest
-.PHONY : test_prep/KernelSmokeTest
+test_prep/UdpBinaryTelemetryLoopTest: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/UdpBinaryTelemetryLoopTest
+.PHONY : test_prep/UdpBinaryTelemetryLoopTest
 
 # Build the dependencies of a test.
 test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
+
+core/grababot_bridge.o: core/grababot_bridge.cpp.o
+.PHONY : core/grababot_bridge.o
+
+# target to build an object file
+core/grababot_bridge.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.o
+.PHONY : core/grababot_bridge.cpp.o
+
+core/grababot_bridge.i: core/grababot_bridge.cpp.i
+.PHONY : core/grababot_bridge.i
+
+# target to preprocess a source file
+core/grababot_bridge.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.i
+.PHONY : core/grababot_bridge.cpp.i
+
+core/grababot_bridge.s: core/grababot_bridge.cpp.s
+.PHONY : core/grababot_bridge.s
+
+# target to generate assembly for a file
+core/grababot_bridge.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.s
+.PHONY : core/grababot_bridge.cpp.s
 
 core/grababot_kernel.o: core/grababot_kernel.cpp.o
 .PHONY : core/grababot_kernel.o
@@ -194,7 +218,7 @@ core/main.o: core/main.cpp.o
 
 # target to build an object file
 core/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/core/main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/core/main.cpp.o
 .PHONY : core/main.cpp.o
 
 core/main.i: core/main.cpp.i
@@ -202,7 +226,7 @@ core/main.i: core/main.cpp.i
 
 # target to preprocess a source file
 core/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/core/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/core/main.cpp.i
 .PHONY : core/main.cpp.i
 
 core/main.s: core/main.cpp.s
@@ -210,7 +234,7 @@ core/main.s: core/main.cpp.s
 
 # target to generate assembly for a file
 core/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_cli.dir/build.make CMakeFiles/grababot_cli.dir/core/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_daemon.dir/build.make CMakeFiles/grababot_daemon.dir/core/main.cpp.s
 .PHONY : core/main.cpp.s
 
 # Help Target
@@ -222,8 +246,11 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
-	@echo "... grababot_cli"
+	@echo "... grababot_daemon"
 	@echo "... grababot_kernel"
+	@echo "... core/grababot_bridge.o"
+	@echo "... core/grababot_bridge.i"
+	@echo "... core/grababot_bridge.s"
 	@echo "... core/grababot_kernel.o"
 	@echo "... core/grababot_kernel.i"
 	@echo "... core/grababot_kernel.s"
