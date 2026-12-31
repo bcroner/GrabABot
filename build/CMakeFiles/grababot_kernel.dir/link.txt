@@ -1,2 +1,0 @@
-/usr/bin/ar qc libgrababot_kernel.a CMakeFiles/grababot_kernel.dir/core/grababot_kernel.cpp.o CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.o CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o
-/usr/bin/ranlib libgrababot_kernel.a

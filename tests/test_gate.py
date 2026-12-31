@@ -25,6 +25,10 @@ g = Gate(); assert go(g, 1, temp=61.0).state == "Isolated"; g.reset = True; asse
 assert go(Gate(), 1, src="dock", phase="Evacuation").linear == 0
 for bad in ("", "[]", "{}", '{"phase":"Cruise"}', '{"phase":"Lunch","seatbelt":false,"vertical_g":1,"in_dock":false,"dock_locked":false}', '{"phase":"Cruise","seatbelt":0,"vertical_g":1,"in_dock":false,"dock_locked":false}'): assert not Gate().cabin(bad, 1), bad
 assert math.isnan(nearest([float("inf"), 0.0, float("nan")], .1, 12)) and nearest([.05, 3, 2], .1, 12) == 2
+one = [([0.5], [])]
+assert check_arm_goal(["joint_lift"], one) == ("", [[0.10]]) and check_arm_goal(["joint_lift", "joint_wrist_yaw"], [([.5, 1], [9, -.2])]) == ("", [[.10, .2]])
+for names, pts in ((["translate_mobile_base"], one), (["rotate_mobile_base"], one), (["joint_mobile_base_translation"], one), (["position"], one), ([], one), (["joint_lift"], []), (["joint_lift", "joint_lift"], [([1, 1], [])]),
+                   (["joint_lift"], [([1, 2], [])]), (["joint_lift"], [([float("nan")], [])]), (["joint_lift"], [([1], [float("inf")])]), (["joint_lift"], [([1], [1, 1])])): assert check_arm_goal(names, pts)[0], names
 R = random.Random(5); moved = 0
 for _ in range(300):
     g = Gate(); t = 0
