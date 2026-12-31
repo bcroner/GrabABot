@@ -22,10 +22,11 @@ Its speed is fine. Its charger is the problem. For short tests on the ground, pl
 
     planner (any AI)  -> /planner/cmd_vel  \
     docking program   -> /docking/cmd_vel  -> bridge_node.py -> /stretch/cmd_vel -> stretch_driver
-    sensors, aircraft -> see below         /        |
+    planner, arm      -> arm goals        /         |        -> arm goals ->
+    sensors, aircraft -> see below       /          |
                                               CabinSupervisor (C++)
 
-The planner never talks to the wheels. The bridge clamps speed to 0.30 m/s, or 0.25 m/s near anything the lidar sees, counting turning speed too.
+The planner never talks to the wheels or the arm directly. The bridge clamps speed to 0.30 m/s, or 0.25 m/s near anything the lidar sees, counting turning speed too.
 
 | Topic | Type | From |
 |---|---|---|
@@ -34,6 +35,7 @@ The planner never talks to the wheels. The bridge clamps speed to 0.30 m/s, or 0
 | `/cabin/battery_temp_c` | Float32 | **a sensor you add** |
 | `/cabin/contact_force_n` | Float32 | **a bumper you add** |
 | `/cabin/crew_stop`, `/planner/carrying_hot` | Bool | crew button, planner |
+| `/planner/follow_joint_trajectory` | FollowJointTrajectory action | planner: arm, wrist, head and gripper goals |
 | `/cabin/crew_reset` | Trigger service | crew |
 | `/cabin/robot_state` | String, JSON | output: state, reason, faults, `arm_allowed` |
 
@@ -43,7 +45,15 @@ If any required input is missing, late or not a number, the robot stops until a 
 
 1. **No battery temperature.** `stretch_driver` always reports it as invalid. The overheating rule needs an added sensor, and the bridge refuses to run without one.
 2. **Runstop lets the wheels roll.** Stretch's red-button stop makes the base free to push. On a cabin floor that slopes in flight, a stopped robot could roll away. The bridge uses `/stop_the_robot` instead, which holds position. A person can still press runstop. **A flying robot needs a real parking brake or floor clamp.**
-3. **The arm is not controlled by the bridge.** Arm commands go to the driver by another path. The bridge stops all joints once on a fault and publishes `arm_allowed`, but nothing forces the planner to obey it. **Keep people out of arm's reach during tests** until this is closed.
+3. **An arm goal cancels a stop.** `stretch_driver` forgets `/stop_the_robot` as soon as any new arm goal arrives, and cancelling a goal does not by itself stop the motors. So arm goals now go through the bridge, at `/planner/follow_joint_trajectory`. It:
+   - passes a goal on only while the state is `Working`, and checks again just before sending;
+   - cancels the goal **and** stops the motors when that changes;
+   - caps each joint's speed, and fills one in when the planner gives none;
+   - refuses wheel joints, which the driver would accept here without any speed limit.
+
+**Two holes are left in the arm path:**
+- The driver's own action name is still open on the ROS network. Use ROS 2 security (SROS2) so that only the bridge may call it.
+- If the bridge dies during an arm goal, the driver finishes that goal. Keep goals short and a person on the runstop, and **keep people out of arm's reach.**
 
 The bridge does not avoid obstacles. That is the planner's or Nav2's job.
 
@@ -58,4 +68,4 @@ On the robot, with its wheels off the ground:
 
 Without a bumper, add `--ros-args -p contact_sensor:=false`. Do that only with nobody in the aisle. **Do not run `ros_smoke.py` while the real driver is running.**
 
-Then, one at a time: unplug the lidar, stop the aircraft messages, press the crew stop, kill the bridge. The wheels must stop each time. Killing the bridge relies on the driver's own 0.5 s timeout.
+Then, one at a time: unplug the lidar, stop the aircraft messages, press the crew stop, kill the bridge. The wheels must stop each time. Then repeat with the arm moving; the bridge kill is the one case where it will not stop. For the wheels, killing the bridge relies on the driver's own 0.5 s timeout.

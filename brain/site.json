@@ -1,0 +1,19 @@
+{
+  "_note": "Example site. Positions are the tool tip in metres: x forward, y left, z up from the floor. Measure your own before using a real arm.",
+  "hover_m": 0.12,
+  "items": {
+    "tomato": {"grip_n": 4, "carry_m_s": 0.20},
+    "portion": {"grip_n": 3.5, "carry_m_s": 0.15},
+    "parcel": {"grip_n": 45, "carry_m_s": 0.25}
+  },
+  "places": {
+    "row 1": {"xyz": [0.40, 0.40, 0.45], "grid": [4, 1], "spacing_m": [0.12, 0], "sector": "agriculture"},
+    "row 2": {"xyz": [0.40, 0.60, 0.45], "grid": [4, 1], "spacing_m": [0.12, 0], "sector": "agriculture"},
+    "basket": {"xyz": [0.40, 0.10, 0.20], "grid": [3, 2], "spacing_m": [0.09, 0.09], "sector": "agriculture"},
+    "counter": {"xyz": [0.75, 0.05, 0.40], "grid": [1, 2], "spacing_m": [0, 0.12], "sector": "culinary"},
+    "plate": {"xyz": [0.75, -0.15, 0.40], "sector": "culinary"},
+    "dock": {"xyz": [0.45, -0.35, 0.30], "grid": [3, 1], "spacing_m": [0.18, 0], "sector": "logistics"},
+    "pallet": {"xyz": [0.40, -0.70, 0.15], "grid": [2, 2], "spacing_m": [0.20, 0.20], "sector": "logistics"}
+  },
+  "aliases": {"box": "parcel", "package": "parcel", "loading dock": "dock"}
+}

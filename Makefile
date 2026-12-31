@@ -1,7 +1,13 @@
 CXX ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Werror
 
-all: grababot test
+all: grababot test platform
+
+# Arm kernel, motor nodes and planner (CMake). Everything else below is the cabin robot.
+platform:
+	cmake -B build
+	cmake --build build -j
+	ctest --test-dir build --output-on-failure
 
 grababot: main.cpp GrababotController.cpp GrababotController.h HAL.h
 	$(CXX) $(CXXFLAGS) main.cpp GrababotController.cpp -o $@
@@ -30,5 +36,6 @@ sim: shift
 	./shift --stretch 200 > sim/stretch.json
 
 clean:
+	rm -rf build
 	rm -f grababot test_cabin shift libcabin.so libcabin.dylib
-.PHONY: all test sim lib clean
+.PHONY: all platform test sim lib clean

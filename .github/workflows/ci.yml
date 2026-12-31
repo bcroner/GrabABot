@@ -2,17 +2,32 @@ name: GrabABot CI
 
 on:
   push:
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
+  platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Configure, Build & Run Binary UDP Telemetry Integration Test
+      - name: Kernel, motor nodes and planner
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -B build
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure
+      - name: Cabin robot
+        run: make grababot test
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cmake -B build -DGRABABOT_SANITIZE=ON
           cmake --build build -j
           ctest --test-dir build --output-on-failure

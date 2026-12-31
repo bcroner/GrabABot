@@ -1,3 +1,4 @@
+/build*/
 grababot
 test_cabin
 *.o
@@ -5,3 +6,5 @@ test_cabin
 sim/trace.csv
 libcabin.*
 __pycache__/
+*.key
+.DS_Store

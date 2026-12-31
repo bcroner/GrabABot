@@ -12,6 +12,10 @@ STATES = ["Stowed", "Working", "Stowing", "SafeStop", "Isolated"]
 BASE_RADIUS = 0.25                       # m, centre to the farthest corner of the 33 x 34 cm base
 STRETCH_MAX = 0.30                       # m/s, Stretch 3 datasheet base limit
 MAX_AGE = {"scan": 0.5, "battery_temp": 5.0, "robot_battery": 5.0, "runstop": 0.5, "contact": 0.5}   # seconds
+# Arm joints a planner may command, with the fastest each may go (m/s for lift and arm, rad/s for the rest). Placeholders.
+# The driver also accepts wheel joints here (translate_mobile_base and others). They are left out on purpose: they would bypass the speed limit.
+ARM_SPEED = {"joint_lift": 0.10, "wrist_extension": 0.10, "joint_arm": 0.10, "joint_wrist_yaw": 0.8, "joint_wrist_pitch": 0.8, "joint_wrist_roll": 0.8,
+             "joint_gripper_finger_left": 0.5, "gripper_aperture": 0.5, "joint_head_pan": 0.8, "joint_head_tilt": 0.8}
 LOW_VOLTS, NAN = 11.5, float("nan")      # volts: go home. Check against the robot's own battery guide.
 
 class _In(C.Structure):
@@ -34,6 +38,20 @@ def nearest(ranges, range_min, range_max):
     """Closest valid lidar return. In an aisle this is often a seat, which is the cautious answer. No returns at all is a fault."""
     r = [x for x in ranges if math.isfinite(x) and range_min <= x <= range_max]
     return min(r) if r else NAN
+
+def check_arm_goal(names, points):
+    """points: list of (positions, velocities). Returns (reason refused or "", velocities to use for every point).
+    The driver uses its own, faster default when a goal has no velocity, so one is always filled in."""
+    names = list(names); bad = [n for n in names if n not in ARM_SPEED]
+    if bad: return f"not an arm joint: {', '.join(map(str, bad))}", []
+    if not names or len(set(names)) != len(names): return "joint names missing or repeated", []
+    if not points: return "no points", []
+    out = []
+    for pos, vel in points:
+        pos, vel = list(pos), list(vel)
+        if len(pos) != len(names) or len(vel) not in (0, len(names)) or not all(math.isfinite(x) for x in pos + vel): return "wrong number of values, or one that is not finite", []
+        out.append([min(abs(v), ARM_SPEED[n]) if v else ARM_SPEED[n] for n, v in zip(names, vel or [0.0] * len(names))])
+    return "", out
 
 @dataclass
 class Decision:
