@@ -1,6 +1,7 @@
 CMakeFiles/grababot_daemon.dir/core/main.cpp.o: \
   /Users/briancroner/Documents/GitHub/GrabABot/core/main.cpp \
   /Users/briancroner/Documents/GitHub/GrabABot/include/grababot_bridge.hpp \
+  /Users/briancroner/Documents/GitHub/GrabABot/include/grababot_actuator_bus.hpp \
   /Users/briancroner/Documents/GitHub/GrabABot/include/grababot_kernel.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/array \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/equal.h \
@@ -900,6 +901,8 @@ CMakeFiles/grababot_daemon.dir/core/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wbuffer_convert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdarg \
+  /Users/briancroner/Documents/GitHub/GrabABot/include/grababot_bdb_recorder.hpp \
+  /Users/briancroner/Documents/GitHub/GrabABot/include/grababot_trajectory.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/csignal \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/signal.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \

@@ -1,6 +1,9 @@
 #pragma once
 
+#include "grababot_actuator_bus.hpp"
+#include "grababot_bdb_recorder.hpp"
 #include "grababot_kernel.hpp"
+#include "grababot_trajectory.hpp"
 #include <array>
 #include <cstdint>
 #include <string>
@@ -16,6 +19,7 @@ enum class CommandOp : uint16_t {
     MoveTarget = 1,
     TriggerEstop = 2,
     ResetEstop = 3,
+    ReplayArchive = 4,
     Shutdown = 255
 };
 
@@ -24,7 +28,8 @@ enum class StatusFlag : uint32_t {
     SafetyRejected = 1 << 0,
     IkUnreachable = 1 << 1,
     EstopLatched = 1 << 2,
-    InvalidPacket = 1 << 3
+    InvalidPacket = 1 << 3,
+    ArchiveError = 1 << 4
 };
 
 #pragma pack(push, 1)
@@ -64,7 +69,12 @@ uint32_t compute_crc32(const void* data, std::size_t length) noexcept;
 
 class UdpKernelBridge {
 public:
-    UdpKernelBridge(SafetyWatchdog& watchdog, KinematicsEngine& kinematics);
+    UdpKernelBridge(
+        SafetyWatchdog& watchdog,
+        KinematicsEngine& kinematics,
+        ActuatorBus& actuator_bus,
+        SCurveProfiler& profiler,
+        std::string archive_dir = "/tmp/grababot_routines");
     ~UdpKernelBridge();
 
     UdpKernelBridge(const UdpKernelBridge&) = delete;
@@ -78,9 +88,13 @@ public:
 
 private:
     TelemetryFrame process_command(const CommandFrame& cmd);
+    std::string archive_path_for(uint32_t task_id) const;
 
     SafetyWatchdog& watchdog_;
     KinematicsEngine& kinematics_;
+    ActuatorBus& actuator_bus_;
+    SCurveProfiler& profiler_;
+    std::string archive_dir_;
     int sock_fd_{-1};
     uint16_t bound_port_{0};
     bool running_{false};

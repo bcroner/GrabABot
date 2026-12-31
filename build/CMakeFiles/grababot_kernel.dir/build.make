@@ -100,19 +100,67 @@ CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_bridge.cpp -o CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.s
 
+CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o: CMakeFiles/grababot_kernel.dir/flags.make
+CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o: /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_actuator_bus.cpp
+CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o: CMakeFiles/grababot_kernel.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o -MF CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o.d -o CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o -c /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_actuator_bus.cpp
+
+CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_actuator_bus.cpp > CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.i
+
+CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_actuator_bus.cpp -o CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.s
+
+CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o: CMakeFiles/grababot_kernel.dir/flags.make
+CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o: /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_trajectory.cpp
+CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o: CMakeFiles/grababot_kernel.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o -MF CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o.d -o CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o -c /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_trajectory.cpp
+
+CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_trajectory.cpp > CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.i
+
+CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_trajectory.cpp -o CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.s
+
+CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o: CMakeFiles/grababot_kernel.dir/flags.make
+CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o: /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_bdb_recorder.cpp
+CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o: CMakeFiles/grababot_kernel.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o -MF CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o.d -o CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o -c /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_bdb_recorder.cpp
+
+CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_bdb_recorder.cpp > CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.i
+
+CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/briancroner/Documents/GitHub/GrabABot/core/grababot_bdb_recorder.cpp -o CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.s
+
 # Object files for target grababot_kernel
 grababot_kernel_OBJECTS = \
 "CMakeFiles/grababot_kernel.dir/core/grababot_kernel.cpp.o" \
-"CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.o"
+"CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.o" \
+"CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o" \
+"CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o" \
+"CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o"
 
 # External object files for target grababot_kernel
 grababot_kernel_EXTERNAL_OBJECTS =
 
 libgrababot_kernel.a: CMakeFiles/grababot_kernel.dir/core/grababot_kernel.cpp.o
 libgrababot_kernel.a: CMakeFiles/grababot_kernel.dir/core/grababot_bridge.cpp.o
+libgrababot_kernel.a: CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o
+libgrababot_kernel.a: CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o
+libgrababot_kernel.a: CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o
 libgrababot_kernel.a: CMakeFiles/grababot_kernel.dir/build.make
 libgrababot_kernel.a: CMakeFiles/grababot_kernel.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libgrababot_kernel.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libgrababot_kernel.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/grababot_kernel.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/grababot_kernel.dir/link.txt --verbose=$(VERBOSE)
 

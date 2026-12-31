@@ -88,12 +88,12 @@ clean: CMakeFiles/grababot_daemon.dir/clean
 CMakeFiles/grababot_kernel.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4,5 "Built target grababot_kernel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4,5,6,7,8 "Built target grababot_kernel"
 .PHONY : CMakeFiles/grababot_kernel.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/grababot_kernel.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 6
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/grababot_kernel.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 0
 .PHONY : CMakeFiles/grababot_kernel.dir/rule
@@ -105,7 +105,7 @@ grababot_kernel: CMakeFiles/grababot_kernel.dir/rule
 # codegen rule for target.
 CMakeFiles/grababot_kernel.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4,5 "Finished codegen for target grababot_kernel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles --progress-num=3,4,5,6,7,8 "Finished codegen for target grababot_kernel"
 .PHONY : CMakeFiles/grababot_kernel.dir/codegen
 
 # clean rule for target.
@@ -125,7 +125,7 @@ CMakeFiles/grababot_daemon.dir/all: CMakeFiles/grababot_kernel.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/grababot_daemon.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 5
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 8
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/grababot_daemon.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/briancroner/Documents/GitHub/GrabABot/build/CMakeFiles 0
 .PHONY : CMakeFiles/grababot_daemon.dir/rule
@@ -149,11 +149,11 @@ CMakeFiles/grababot_daemon.dir/clean:
 # Targets to build the dependencies of tests.
 
 # Build the dependencies of a test.
-test_prep/UdpBinaryTelemetryLoopTest: CMakeFiles/grababot_daemon.dir/all
-.PHONY : test_prep/UdpBinaryTelemetryLoopTest
+test_prep/FullStackActuatorTrajectoryBdbTest: CMakeFiles/grababot_daemon.dir/all
+.PHONY : test_prep/FullStackActuatorTrajectoryBdbTest
 
 # Build the dependencies of all tests.
-test_prep/all: test_prep/UdpBinaryTelemetryLoopTest
+test_prep/all: test_prep/FullStackActuatorTrajectoryBdbTest
 .PHONY : test_prep/all
 
 #=============================================================================

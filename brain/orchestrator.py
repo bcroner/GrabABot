@@ -23,6 +23,7 @@ class CommandOp(IntEnum):
     MOVE_TARGET = 1
     TRIGGER_ESTOP = 2
     RESET_ESTOP = 3
+    REPLAY_ARCHIVE = 4
     SHUTDOWN = 255
 
 
@@ -99,6 +100,9 @@ class FleetOrchestrator:
             force_limit_n=order.force_limit_n,
         )
 
+    def replay_routine(self, task_id: int) -> TelemetryReport:
+        return self.send_command(CommandOp.REPLAY_ARCHIVE, task_id=task_id)
+
     def close(self) -> None:
         self.sock.close()
 
@@ -118,5 +122,8 @@ if __name__ == "__main__":
             f"[TELEMETRY] seq={rpt.seq} task={rpt.task_id} ({item.sector}:{item.action}) "
             f"status=0x{rpt.status_flags:02x} joints=[{j_str}] fk=({fk_str})"
         )
+    replay_rpt = orchestrator.replay_routine(1)
+    rx, ry, rz = replay_rpt.fk_xyz
+    print(f"[BDB REPLAY] task={replay_rpt.task_id} status=0x{replay_rpt.status_flags:02x} fk=({rx:.4f}, {ry:.4f}, {rz:.4f})")
     orchestrator.send_command(CommandOp.SHUTDOWN)
     orchestrator.close()

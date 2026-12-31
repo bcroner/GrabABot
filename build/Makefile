@@ -156,14 +156,62 @@ grababot_daemon/fast:
 # Convenience rules to build test dependencies.
 
 # Build the dependencies of a test.
-test_prep/UdpBinaryTelemetryLoopTest: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/UdpBinaryTelemetryLoopTest
-.PHONY : test_prep/UdpBinaryTelemetryLoopTest
+test_prep/FullStackActuatorTrajectoryBdbTest: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/FullStackActuatorTrajectoryBdbTest
+.PHONY : test_prep/FullStackActuatorTrajectoryBdbTest
 
 # Build the dependencies of a test.
 test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
+
+core/grababot_actuator_bus.o: core/grababot_actuator_bus.cpp.o
+.PHONY : core/grababot_actuator_bus.o
+
+# target to build an object file
+core/grababot_actuator_bus.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.o
+.PHONY : core/grababot_actuator_bus.cpp.o
+
+core/grababot_actuator_bus.i: core/grababot_actuator_bus.cpp.i
+.PHONY : core/grababot_actuator_bus.i
+
+# target to preprocess a source file
+core/grababot_actuator_bus.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.i
+.PHONY : core/grababot_actuator_bus.cpp.i
+
+core/grababot_actuator_bus.s: core/grababot_actuator_bus.cpp.s
+.PHONY : core/grababot_actuator_bus.s
+
+# target to generate assembly for a file
+core/grababot_actuator_bus.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_actuator_bus.cpp.s
+.PHONY : core/grababot_actuator_bus.cpp.s
+
+core/grababot_bdb_recorder.o: core/grababot_bdb_recorder.cpp.o
+.PHONY : core/grababot_bdb_recorder.o
+
+# target to build an object file
+core/grababot_bdb_recorder.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.o
+.PHONY : core/grababot_bdb_recorder.cpp.o
+
+core/grababot_bdb_recorder.i: core/grababot_bdb_recorder.cpp.i
+.PHONY : core/grababot_bdb_recorder.i
+
+# target to preprocess a source file
+core/grababot_bdb_recorder.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.i
+.PHONY : core/grababot_bdb_recorder.cpp.i
+
+core/grababot_bdb_recorder.s: core/grababot_bdb_recorder.cpp.s
+.PHONY : core/grababot_bdb_recorder.s
+
+# target to generate assembly for a file
+core/grababot_bdb_recorder.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_bdb_recorder.cpp.s
+.PHONY : core/grababot_bdb_recorder.cpp.s
 
 core/grababot_bridge.o: core/grababot_bridge.cpp.o
 .PHONY : core/grababot_bridge.o
@@ -213,6 +261,30 @@ core/grababot_kernel.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_kernel.cpp.s
 .PHONY : core/grababot_kernel.cpp.s
 
+core/grababot_trajectory.o: core/grababot_trajectory.cpp.o
+.PHONY : core/grababot_trajectory.o
+
+# target to build an object file
+core/grababot_trajectory.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.o
+.PHONY : core/grababot_trajectory.cpp.o
+
+core/grababot_trajectory.i: core/grababot_trajectory.cpp.i
+.PHONY : core/grababot_trajectory.i
+
+# target to preprocess a source file
+core/grababot_trajectory.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.i
+.PHONY : core/grababot_trajectory.cpp.i
+
+core/grababot_trajectory.s: core/grababot_trajectory.cpp.s
+.PHONY : core/grababot_trajectory.s
+
+# target to generate assembly for a file
+core/grababot_trajectory.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/grababot_kernel.dir/build.make CMakeFiles/grababot_kernel.dir/core/grababot_trajectory.cpp.s
+.PHONY : core/grababot_trajectory.cpp.s
+
 core/main.o: core/main.cpp.o
 .PHONY : core/main.o
 
@@ -248,12 +320,21 @@ help:
 	@echo "... test"
 	@echo "... grababot_daemon"
 	@echo "... grababot_kernel"
+	@echo "... core/grababot_actuator_bus.o"
+	@echo "... core/grababot_actuator_bus.i"
+	@echo "... core/grababot_actuator_bus.s"
+	@echo "... core/grababot_bdb_recorder.o"
+	@echo "... core/grababot_bdb_recorder.i"
+	@echo "... core/grababot_bdb_recorder.s"
 	@echo "... core/grababot_bridge.o"
 	@echo "... core/grababot_bridge.i"
 	@echo "... core/grababot_bridge.s"
 	@echo "... core/grababot_kernel.o"
 	@echo "... core/grababot_kernel.i"
 	@echo "... core/grababot_kernel.s"
+	@echo "... core/grababot_trajectory.o"
+	@echo "... core/grababot_trajectory.i"
+	@echo "... core/grababot_trajectory.s"
 	@echo "... core/main.o"
 	@echo "... core/main.i"
 	@echo "... core/main.s"
